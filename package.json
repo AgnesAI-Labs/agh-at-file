@@ -1,0 +1,52 @@
+{
+  "name": "agh-at-file",
+  "version": "0.7.0",
+  "description": "工作区 @ 路径引用：按名/按路径片段检索工作区路径，并把已输入的 @path 标记为只含路径与类型的引用，从不读取文件内容。",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "skills/**/SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "agnes-plugin",
+    "workspace",
+    "path-index",
+    "mentions",
+    "references"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "工作区 @ 路径引用",
+          "summary": "检索工作区路径并把 @path 转为只含路径与类型的引用标记，不读取文件内容。",
+          "description": "上游 0.7.0 版本是 Web 输入框里的 @ 路径选择器：宿主侧维护一个有上限的工作区路径索引，在前置步骤里校验 @path 是否存在并把路径与类型标记出来，浏览器侧只负责输入触发与设置界面。AGH 社区插件没有宿主输入框与浏览器 bundle 面，因此这里用两个只读工具表达同一套行为：at_file_search 按文件名、前缀与有序路径片段检索工作区条目（有上限、跳过版本控制/依赖/构建目录与文件名过滤器），at_file_scan_mentions 把消息里的 @path 校验为工作区内存在路径并产出 <workspace-reference path kind/> 标记。两者都只返回路径与类型，绝不读取文件内容，也不返回目录子项内容。",
+          "locales": {
+            "zh-CN": {
+              "displayName": "工作区 @ 路径引用",
+              "summary": "检索工作区路径并把 @path 转为只含路径与类型的引用标记，不读取文件内容。",
+              "description": "上游 0.7.0 版本是 Web 输入框里的 @ 路径选择器：宿主侧维护一个有上限的工作区路径索引，在前置步骤里校验 @path 是否存在并把路径与类型标记出来，浏览器侧只负责输入触发与设置界面。AGH 社区插件没有宿主输入框与浏览器 bundle 面，因此这里用两个只读工具表达同一套行为：at_file_search 按文件名、前缀与有序路径片段检索工作区条目，at_file_scan_mentions 把消息里的 @path 校验为工作区内存在路径并产出引用标记。两者都只返回路径与类型，绝不读取文件内容。"
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills"
+    ]
+  }
+}

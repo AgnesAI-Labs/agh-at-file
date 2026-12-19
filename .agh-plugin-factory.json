@@ -1,0 +1,10 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "packageName": "agh-at-file",
+  "version": "0.7.0",
+  "canonicalId": "npm:dsh-at-file@0.7.0",
+  "originRepo": "FSMargoo/dsh-at-file",
+  "sourceDigest": "sha256:3a62d604345450b779a59be7870c4e5c172475359e531ce041539827955e052d",
+  "candidateDigest": "sha256:41bc9f635968f251a04a88108b75ef93c01727f9ed42ebce3303b029fa25e5e3",
+  "updatedAt": "2026-12-19T16:39:36.933Z"
+}
